@@ -1,8 +1,12 @@
 ---
-layout: default
-title: Peak Everyday Fitness
-description: "Peak Everyday Fitness in Apex, NC: virtual coaching and a middle school movement program for everyday people. Cheering you on from the back of the pack."
+import Layout from '../layouts/Layout.astro';
+
+const title = "Peak Everyday Fitness";
+const description =
+  "Peak Everyday Fitness in Apex, NC: virtual coaching and a middle school movement program for everyday people. Cheering you on from the back of the pack.";
 ---
+
+<Layout title={title} description={description}>
 <div class="hero">
   <div class="wrap herogrid">
    <div>
@@ -14,7 +18,7 @@ description: "Peak Everyday Fitness in Apex, NC: virtual coaching and a middle s
       <a class="btn ghost" href="#who">See who it's for</a>
     </div>
    </div>
-   <div class="logocard"><img src="{{ "/assets/img/logo.png" | relative_url }}" alt="Peak Everyday Fitness logo" width="470" height="367"></div>
+   <div class="logocard"><img src="/assets/img/logo.png" alt="Peak Everyday Fitness logo" width="470" height="367"></div>
   </div>
   <svg class="ridge" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 220V130L180 60l130 90 150-110 170 120 140-80 190 100 140-60 100 50v90z" fill="#2e4c8c"/>
@@ -131,7 +135,7 @@ description: "Peak Everyday Fitness in Apex, NC: virtual coaching and a middle s
       </details>
       <ul class="creds"><li>NASM Certified Personal Trainer</li><li>NASM Behavior Change Specialist</li><li>Working toward NASM Youth/Teen</li><li>CPR/AED certified</li><li>Liability insured</li><li>Half Ironman finisher</li><li>Apex, NC</li></ul>
     </div>
-    <div class="photo reveal"><img src="{{ "/assets/img/michelle.webp" | relative_url }}" alt="Michelle Rieber, founder of Peak Everyday Fitness" width="340" height="340"><div class="badge"><b>15 min</b>of movement, every day</div></div>
+    <div class="photo reveal"><img src="/assets/img/michelle.webp" alt="Michelle Rieber, founder of Peak Everyday Fitness" width="340" height="340"><div class="badge"><b>15 min</b>of movement, every day</div></div>
   </div>
 </section>
 
@@ -186,3 +190,4 @@ description: "Peak Everyday Fitness in Apex, NC: virtual coaching and a middle s
     </aside>
   </div>
 </section>
+</Layout>

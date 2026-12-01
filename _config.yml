@@ -1,9 +1,0 @@
-title: Peak Everyday Fitness
-url: https://peakeverydayfitness.com
-lang: en
-image: /assets/img/logo.png
-plugins:
-  - jekyll-sitemap
-  - jekyll-seo-tag
-exclude:
-  - README.md

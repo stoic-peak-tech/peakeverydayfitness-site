@@ -1,0 +1,32 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const siteName = 'Peak Everyday Fitness';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  description,
+  headline: title,
+  name: siteName,
+  url: canonical,
+};
+---
+
+<meta name="generator" content={Astro.generator} />
+<meta property="og:title" content={title} />
+<meta property="og:locale" content="en" />
+<meta name="description" content={description} />
+<meta property="og:description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content={title} />
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

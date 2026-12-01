@@ -1,0 +1,111 @@
+---
+import Seo from '../components/Seo.astro';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<Seo title={title} description={description} />
+<meta name="author" content="Stoic Peak Tech LLC">
+<!-- Website by Stoic Peak Tech LLC - https://stoicpeaktech.com -->
+<link rel="author" href="https://stoicpeaktech.com">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <img src="/assets/img/logo-mark.png" alt="" width="40" height="26" style="height:28px;width:auto">
+      Peak Everyday Fitness
+    </a>
+    <ul>
+      <li><a href="/#who">Who it's for</a></li>
+      <li><a href="/#offer">What we offer</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <a class="btn small" href="https://cal.com/peakeverydayfitness/free-consult" target="_blank" rel="noopener">Free consult</a>
+  </div>
+</header>
+
+<main id="top">
+<slot />
+</main>
+
+<a class="btn fab" href="https://cal.com/peakeverydayfitness/free-consult" target="_blank" rel="noopener">Free consult</a>
+
+<footer>
+  <div class="wrap row">
+    <div>&copy; <span id="yr"></span> Peak Everyday Fitness</div>
+    <div>Apex, NC &middot; <a href="mailto:michelle@peakeverydayfitness.com" style="color:inherit">michelle@peakeverydayfitness.com</a></div>
+  </div>
+  <div class="wrap"><div class="credit" style="border-top:0;padding-top:0;margin-top:10px">Michelle is a certified personal trainer, not a medical provider. Please check with your doctor before starting a new exercise program.</div></div>
+  <div class="wrap"><div class="credit">Website by <a href="https://stoicpeaktech.com" target="_blank" rel="noopener">Stoic Peak Tech</a></div></div>
+</footer>
+
+
+<script>
+  const yr = document.getElementById('yr');
+  if (yr) yr.textContent = String(new Date().getFullYear());
+
+  const els = document.querySelectorAll<HTMLElement>('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    els.forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 3) * 80}ms`;
+      io.observe(el);
+    });
+  } else {
+    els.forEach((el) => el.classList.add('in'));
+  }
+
+  const form = document.getElementById('f') as HTMLFormElement | null;
+  const status = document.getElementById('status');
+  if (form && status) {
+    form.addEventListener('submit', async (e: SubmitEvent) => {
+      e.preventDefault();
+      status.textContent = 'Sending...';
+      try {
+        const r = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (r.ok) {
+          form.reset();
+          status.textContent = 'Thanks! Your message was sent.';
+        } else {
+          status.textContent = 'Something went wrong. Please try again.';
+        }
+      } catch {
+        status.textContent = 'Something went wrong. Please try again.';
+      }
+    });
+  }
+</script>
+</body>
+</html>
