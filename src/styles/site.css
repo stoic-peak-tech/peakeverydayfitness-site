@@ -173,3 +173,35 @@ footer .credit a{color:#d3deef;text-underline-offset:3px}
   .nav .btn{white-space:nowrap;padding:8px 14px !important}
   .fab{display:block}
 }
+
+/* inner pages: FAQ and blog */
+.narrow{max-width:760px}
+.pagehead{background:linear-gradient(160deg,#1a2d5a 0%,var(--navy) 55%,#27478a 100%);color:var(--cream);padding:64px 0 56px}
+.pagehead h1{font-size:clamp(2.4rem,6vw,3.8rem);margin-bottom:.25em}
+.pagehead p{margin:0;color:#dbe4f2;font-size:1.1rem}
+.pagehead .eyebrow,.pagehead .eyebrow a{color:#8fd3dc;text-decoration:none}
+.faqlist{display:grid;gap:12px}
+.faqitem{background:#fff;border:1px solid var(--sand);border-radius:14px;padding:0 20px}
+.faqitem summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:600;color:var(--navy);position:relative}
+.faqitem summary::-webkit-details-marker{display:none}
+.faqitem summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--teal-d);font-weight:500}
+.faqitem[open] summary::after{content:"\2212"}
+.faqitem p{margin:0 0 18px;color:var(--muted)}
+.faqcta{margin-top:48px;text-align:center}
+.faqcta p{color:var(--muted)}
+.faqcta .btn{margin:6px}
+.postlist{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.postcard a{display:block;background:#fff;border:1px solid var(--sand);border-radius:18px;padding:24px 26px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.postcard a:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(31,53,102,.12)}
+.postcard time{color:var(--teal-d);font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.postcard h2{font-size:1.9rem;margin:.2em 0 .25em}
+.postcard p{margin:0 0 10px;color:var(--muted)}
+.postcard .more{color:var(--teal-d);font-weight:600}
+.post{padding:56px 0 76px}
+.prose h2{font-size:2rem;margin-top:1.6em}
+.prose h3{font-size:1.5rem;color:var(--navy);margin-top:1.4em}
+.prose a{color:var(--teal-d)}
+.prose img{max-width:100%;height:auto;border-radius:14px}
+.prose blockquote{margin:1.4em 0;padding:4px 0 4px 18px;border-left:4px solid var(--teal);color:var(--navy);font-weight:600}
+.postback{margin-top:2.4em}
+.postback a{text-decoration:none;font-weight:600}

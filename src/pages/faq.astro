@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import faq from '../data/faq.json';
+
+const title = 'Frequently Asked Questions | Peak Everyday Fitness';
+const description =
+  'Answers to common questions about coaching, the free consult, and the middle school program at Peak Everyday Fitness in Apex, NC.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+---
+
+<Layout title={title} description={description} schema={schema}>
+<div class="pagehead">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h1>Frequently asked questions</h1>
+    <p>Quick answers about coaching, getting started, and what to expect.</p>
+  </div>
+</div>
+
+<section class="faqsec">
+  <div class="wrap narrow">
+    <div class="faqlist">
+      {faq.map((item) => (
+        <details class="faqitem">
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+    <div class="faqcta">
+      <h2>Still have a question?</h2>
+      <p>Send a note or book a free consult and ask Michelle directly.</p>
+      <a class="btn" href="/#contact">Get in touch</a>
+      <a class="btn ghost" href="https://cal.com/peakeverydayfitness/free-consult" target="_blank" rel="noopener">Book a free consult</a>
+    </div>
+  </div>
+</section>
+</Layout>

@@ -1,13 +1,19 @@
 ---
 import Seo from '../components/Seo.astro';
+import { getPublishedPosts } from '../lib/posts';
 import '../styles/site.css';
 
 interface Props {
   title: string;
   description: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
 }
 
-const { title, description } = Astro.props;
+const { title, description, type, noindex, schema } = Astro.props;
+// The Blog link only appears once there is at least one published post.
+const hasPosts = (await getPublishedPosts()).length > 0;
 ---
 
 <!DOCTYPE html>
@@ -16,7 +22,7 @@ const { title, description } = Astro.props;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<Seo title={title} description={description} />
+<Seo title={title} description={description} type={type} noindex={noindex} schema={schema} />
 <meta name="author" content="Stoic Peak Tech LLC">
 <!-- Website by Stoic Peak Tech LLC - https://stoicpeaktech.com -->
 <link rel="author" href="https://stoicpeaktech.com">
@@ -36,6 +42,8 @@ const { title, description } = Astro.props;
       <li><a href="/#who">Who it's for</a></li>
       <li><a href="/#offer">What we offer</a></li>
       <li><a href="/#about">About</a></li>
+      <li><a href="/faq/">FAQ</a></li>
+      {hasPosts && <li><a href="/blog/">Blog</a></li>}
       <li><a href="/#contact">Contact</a></li>
     </ul>
     <a class="btn small" href="https://cal.com/peakeverydayfitness/free-consult" target="_blank" rel="noopener">Free consult</a>
