@@ -1,6 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import faq from '../data/faq.json';
+import { render } from 'astro:content';
+import { getFaqs } from '../lib/posts';
+
+const entries = await getFaqs();
+const faq = await Promise.all(
+  entries.map(async (e) => ({
+    question: e.data.question,
+    answer: (e.body ?? '').trim(),
+    Content: (await render(e)).Content,
+  })),
+);
 
 const title = 'Frequently Asked Questions | Peak Everyday Fitness';
 const description =
@@ -32,7 +42,7 @@ const schema = {
       {faq.map((item) => (
         <details class="faqitem">
           <summary>{item.question}</summary>
-          <p>{item.answer}</p>
+          <div class="faqans"><item.Content /></div>
         </details>
       ))}
     </div>

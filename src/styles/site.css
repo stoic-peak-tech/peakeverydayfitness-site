@@ -205,3 +205,12 @@ footer .credit a{color:#d3deef;text-underline-offset:3px}
 .prose blockquote{margin:1.4em 0;padding:4px 0 4px 18px;border-left:4px solid var(--teal);color:var(--navy);font-weight:600}
 .postback{margin-top:2.4em}
 .postback a{text-decoration:none;font-weight:600}
+.faqans{color:var(--muted);margin:0 0 18px}
+.faqans p{margin:0 0 .8em}
+.faqans p:last-child{margin:0}
+.postsubmit{margin-top:36px;text-align:center;color:var(--muted)}
+
+/* guest post form */
+.subform{display:grid;gap:16px;margin-top:24px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#submit-status{margin:0;color:var(--muted)}

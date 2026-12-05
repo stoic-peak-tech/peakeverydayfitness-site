@@ -9,8 +9,8 @@ export const GET: APIRoute = async ({ site }) => {
   const posts = await getPublishedPosts();
   const postUrls = posts.map((post) => new URL(`blog/${post.id}/`, base).href);
   const urls = Object.keys(pages)
-    // Skip dynamic routes, error pages, and the blog index until a post exists.
-    .filter((p) => !p.includes('[') && !/(^|\/)(404|500)\./.test(p))
+    // Skip dynamic routes, error pages, the guest form, and the blog index until a post exists.
+    .filter((p) => !p.includes('[') && !/(^|\/)(404|500)\./.test(p) && p !== './submit.astro')
     .filter((p) => posts.length > 0 || p !== './blog/index.astro')
     .map((p) => {
       const route = p
