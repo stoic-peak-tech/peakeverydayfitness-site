@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getPublishedPosts } from '../../lib/posts';
+import { submissions } from '../../site.config';
 
 const posts = await getPublishedPosts();
 const title = 'Blog | Peak Everyday Fitness';
@@ -35,6 +36,9 @@ const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC
           </li>
         ))}
       </ul>
+    )}
+    {submissions.enabled && (
+      <p class="postsubmit">Have something to share? <a href="/submit/">Submit a guest post</a>.</p>
     )}
   </div>
 </section>
