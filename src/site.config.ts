@@ -3,5 +3,5 @@
 export const submissions = {
   enabled: true,
   endpoint: 'https://decap-oauth.stoicpeak.workers.dev/submit',
-  turnstileSiteKey: 'TURNSTILE_SITE_KEY_FOR_PEAKEVERYDAYFITNESS',
+  turnstileSiteKey: '0x4AAAAAAGdT0buRZrQ22UHM',
 };
