@@ -12,13 +12,59 @@ const { title, description, type = 'website', noindex = false, schema } = Astro.
 const siteName = 'Peak Everyday Fitness';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
+const origin = new URL('/', Astro.site).href;
+const isHome = Astro.url.pathname === '/';
+
+const webSite = {
+  '@type': 'WebSite',
+  '@id': `${origin}#website`,
+  url: origin,
+  name: siteName,
+};
+
+const nasm = { '@type': 'Organization', name: 'National Academy of Sports Medicine (NASM)' };
+const credential = (name: string) => ({
+  '@type': 'EducationalOccupationalCredential',
+  name,
+  credentialCategory: 'certification',
+  recognizedBy: nasm,
+});
+
+// Local business details for the home page. No street address, phone or email on purpose.
+const business = {
+  '@type': 'SportsActivityLocation',
+  '@id': `${origin}#business`,
+  name: siteName,
+  url: origin,
+  description,
+  image: `${origin}assets/img/logo.png`,
+  logo: `${origin}assets/img/logo.png`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Apex', addressRegion: 'NC', addressCountry: 'US' },
+  areaServed: {
+    '@type': 'City',
+    name: 'Apex',
+    containedInPlace: { '@type': 'State', name: 'North Carolina' },
+  },
+  founder: {
+    '@type': 'Person',
+    name: 'Michelle Rieber',
+    jobTitle: 'Certified Personal Trainer',
+    hasCredential: [
+      credential('NASM Certified Personal Trainer'),
+      credential('NASM Behavior Change Specialist'),
+    ],
+  },
+  makesOffer: [
+    'Virtual coaching',
+    'In-person coaching',
+    'Walk/run groups',
+    'Elevate 6-8 middle school movement program',
+  ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+};
+
 const jsonLd = schema ?? {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  description,
-  headline: title,
-  name: siteName,
-  url: canonical,
+  '@graph': isHome ? [webSite, business] : [webSite],
 };
 ---
 
